@@ -12,7 +12,7 @@ Project Gameface helps gamers control their mouse cursor using their head moveme
 ## Installation
 > Environment
 >- Windows  
->- Python 3.9
+>- Python 3.11
 ```
 pip install -r requirements.txt
 ```
