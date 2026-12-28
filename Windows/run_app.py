@@ -18,7 +18,9 @@ import sys
 import customtkinter
 
 import src.gui as gui
+from src.controllers import MouseController
 from src.pipeline import Pipeline
+from src.remote_toggle import RemoteToggleServer
 from src.task_killer import TaskKiller
 
 FORMAT = "%(asctime)s %(levelname)s %(name)s: %(funcName)s: %(message)s"
@@ -38,6 +40,7 @@ class MainApp(gui.MainGui, Pipeline):
         self.tk_root.wm_protocol("WM_DELETE_WINDOW", self.close_all)
 
         self.is_active = True
+        self.remote_toggle = RemoteToggleServer()
 
         # Enter loop
         self.tk_root.after(1, self.anim_loop)
@@ -47,6 +50,7 @@ class MainApp(gui.MainGui, Pipeline):
             if self.is_active:
                 # Run detectors and controllers.
                 self.pipeline_tick()
+                self.remote_toggle.poll(MouseController())
                 self.tk_root.after(1, self.anim_loop)
         except Exception as e:
             logging.critical(e, exc_info=e)

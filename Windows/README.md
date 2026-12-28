@@ -67,8 +67,17 @@ gesture_name: [device_name, action_name, threshold, trigger_type]
 
 
 
+# Face control toggle
+A small always-on-top button that turns face control on and off while the main application is running.
+```
+python face_control_toggle.py
+```
+
+
 # Build
 ```
+    pip install pyinstaller
     pyinstaller build.spec
+    pyinstaller toggle.spec
 ```
 
