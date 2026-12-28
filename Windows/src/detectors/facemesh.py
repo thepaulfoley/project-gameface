@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import concurrent.futures as futures
 import logging
 import time
 
@@ -43,6 +44,8 @@ class FaceMesh(metaclass=Singleton):
         self.blendshapes_buffer = np.zeros([BLENDS_MAX_BUFFER, N_SHAPES])
         self.smooth_blendshapes = None
         self.model = None
+        self.pool = None
+        self.pending = None
         self.latest_time_ms = 0
         self.is_started = False
 
@@ -57,10 +60,10 @@ class FaceMesh(metaclass=Singleton):
                 base_options=base_options,
                 output_face_blendshapes=True,
                 output_facial_transformation_matrixes=True,
-                running_mode=mp.tasks.vision.RunningMode.LIVE_STREAM,
-                num_faces=1,
-                result_callback=self.mp_callback)
+                running_mode=mp.tasks.vision.RunningMode.VIDEO,
+                num_faces=1)
             self.model = vision.FaceLandmarker.create_from_options(options)
+            self.pool = futures.ThreadPoolExecutor(max_workers=1)
 
             self.calc_smooth_kernel()
 
@@ -101,7 +104,7 @@ class FaceMesh(metaclass=Singleton):
 
         return np.array([x_pixel, y_pixel], np.float32)
 
-    def mp_callback(self, mp_result, output_image, timestamp_ms: int):
+    def handle_result(self, mp_result):
         if len(mp_result.face_landmarks) >= 1 and len(
                 mp_result.face_blendshapes) >= 1:
             self.mp_landmarks = mp_result.face_landmarks[0]
@@ -123,14 +126,25 @@ class FaceMesh(metaclass=Singleton):
             self.mp_landmarks = None
             self.track_loc = None
 
+    def detect_task(self, frame_mp, t_ms: int):
+        try:
+            self.handle_result(self.model.detect_for_video(frame_mp, t_ms))
+        except Exception as e:
+            logger.error("Face detection failed", exc_info=e)
+
     def detect_frame(self, frame_np: npt.ArrayLike):
+        # Detect on a worker thread, skipping frames while it is busy.
+        # LIVE_STREAM mode is avoided because detect_async can deadlock with
+        # its own Python result callback and freeze the whole app.
+        if self.pending is not None and not self.pending.done():
+            return
 
         t_ms = int(time.time() * 1000)
         if t_ms <= self.latest_time_ms:
             return
 
         frame_mp = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_np)
-        self.model.detect_async(frame_mp, t_ms)
+        self.pending = self.pool.submit(self.detect_task, frame_mp, t_ms)
         self.latest_time_ms = t_ms
 
     def get_landmarks(self):
@@ -143,6 +157,9 @@ class FaceMesh(metaclass=Singleton):
         return self.smooth_blendshapes
 
     def destroy(self):
+        if self.pool is not None:
+            # Let the current detection finish before closing the model
+            self.pool.shutdown(wait=True)
         if self.model is not None:
             self.model.close()
         self.model = None
