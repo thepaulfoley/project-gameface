@@ -12,9 +12,9 @@ BAR_COLOR = "#3C4043"
 
 # state: (text, background)
 LOOKS = {
-    True: ("Face control: ON", "#188038"),
-    False: ("Face control: OFF", "#B3261E"),
-    None: ("App not running", "#5F6368"),
+    True: ("ON", "#188038"),
+    False: ("OFF", "#B3261E"),
+    None: ("No app", "#5F6368"),
 }
 
 
@@ -33,7 +33,7 @@ class ToggleWindow:
         grip.bind("<ButtonPress-1>", self.start_drag)
         grip.bind("<B1-Motion>", self.drag)
 
-        self.button = tk.Button(self.root, width=16, relief="flat", bd=0,
+        self.button = tk.Button(self.root, width=6, relief="flat", bd=0,
                                 fg="white", activeforeground="white",
                                 disabledforeground="white", takefocus=False,
                                 font=("Segoe UI", 10, "bold"), pady=5,
