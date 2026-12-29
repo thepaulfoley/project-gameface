@@ -5,10 +5,10 @@
     "tracking_vert_idxs": [
         8
     ], 
-    "spd_up": 41, 
-    "spd_down": 41, 
-    "spd_left": 41, 
-    "spd_right": 41, 
+    "spd_up": 0, 
+    "spd_down": 0, 
+    "spd_left": 0, 
+    "spd_right": 0, 
     "pointer_smooth": 15, 
     "shape_smooth": 10, 
     "tick_interval_ms": 16, 

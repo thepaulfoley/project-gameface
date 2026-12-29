@@ -12,7 +12,7 @@ Project Gameface helps gamers control their mouse cursor using their head moveme
 ## Installation
 > Environment
 >- Windows  
->- Python 3.9
+>- Python 3.11
 ```
 pip install -r requirements.txt
 ```
@@ -67,8 +67,17 @@ gesture_name: [device_name, action_name, threshold, trigger_type]
 
 
 
+# Face control toggle
+A small always-on-top button that turns face control on and off while the main application is running.
+```
+python face_control_toggle.py
+```
+
+
 # Build
 ```
+    pip install pyinstaller
     pyinstaller build.spec
+    pyinstaller toggle.spec
 ```
 
