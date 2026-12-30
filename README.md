@@ -13,7 +13,7 @@ MediaPipe Face Landmark Detection API [Task Guide](https://developers.google.com
 
 
 # Application
-- Intended users are people who choose to use face-control and head movement mouse and/or keyboard inputs. 
+- Intended users are people who choose to use face-control and head movement for mouse and/or keyboard inputs. 
 
 # Out-of-Scope Applications
 * This project is not intended for human life-critical decisions 
