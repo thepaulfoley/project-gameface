@@ -2,9 +2,7 @@
 Project Gameface helps gamers control their mouse cursor using their head movement and facial gestures.
 
 
-Project Gameface available in two platforms:
-- [Windows](/Windows/)
-- [Android](/Android/)
+Project Gameface is available for [Windows](/Windows/).
 
 
 # Model used
