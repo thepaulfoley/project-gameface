@@ -1,12 +1,6 @@
 # Project Gameface
 Project Gameface helps gamers control their mouse cursor using their head movement and facial gestures.
 
-
-# Download
-1. Download the program from [Release section](https://github.com/google/project-gameface/releases)
-2. Run `run_app.exe`
-
-
 # Python application
 
 ## Installation
@@ -75,7 +69,7 @@ python face_control_toggle.py
 
 
 # Desktop start script
-Creates `Start Gameface.bat` on your Desktop. Double-click it to start the application and then the face control toggle.
+Creates `Start Gameface.bat` on your Desktop. Double-click it to start the application and the face control toggle.
 ```
 python create_desktop_script.py
 ```

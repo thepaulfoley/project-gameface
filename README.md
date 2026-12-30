@@ -2,9 +2,7 @@
 Project Gameface helps gamers control their mouse cursor using their head movement and facial gestures.
 
 
-Project Gameface available in two platforms:
-- [Windows](/Windows/)
-- [Android](/Android/)
+Project Gameface is available for [Windows](/Windows/).
 
 
 # Model used
@@ -15,8 +13,7 @@ MediaPipe Face Landmark Detection API [Task Guide](https://developers.google.com
 
 
 # Application
-- Control mouse cursor in games.
-- Intended users are people who choose to use face-control and head movement for gaming purposes.
+- Intended users are people who choose to use face-control and head movement for mouse and/or keyboard inputs. 
 
 # Out-of-Scope Applications
 * This project is not intended for human life-critical decisions 

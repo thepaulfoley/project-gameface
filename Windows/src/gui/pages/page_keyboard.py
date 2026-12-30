@@ -111,7 +111,8 @@ class FrameSelectKeyboard(SafeDisposableScrollableFrame):
             div["selected_gesture"] = gesture_name
             div["entry_field"].configure(image=self.blank_a_button_image)
             div["combobox"].set(gesture_name)
-            div["slider"].set(int(bind_info[2] * 100))
+            div["slider"].set(round(bind_info[2] * 100))
+            self.update_slider_value_text(div)
             div["combobox"].grid()
             div["tips_label"].grid()
             div["subtle_label"].grid()
@@ -223,7 +224,7 @@ class FrameSelectKeyboard(SafeDisposableScrollableFrame):
         tips_label = customtkinter.CTkLabel(master=self,
                                             image=self.help_icon,
                                             compound='right',
-                                            text="Gesture size",
+                                            text=f"Gesture size: {round(thres * 100)}",
                                             text_color="#5E5E5E",
                                             justify='left')
         tips_label.cget("font").configure(size=12)
@@ -251,11 +252,11 @@ class FrameSelectKeyboard(SafeDisposableScrollableFrame):
                                          from_=1,
                                          to=100,
                                          width=DIV_WIDTH + 10,
-                                         number_of_steps=100,
+                                         number_of_steps=99,
                                          command=partial(
                                              self.slider_drag_callback,
                                              div_name))
-        slider.set(thres * 100)
+        slider.set(round(thres * 100))
         slider.bind("<Button-1>",
                     partial(self.slider_mouse_down_callback, div_name))
         slider.bind("<ButtonRelease-1>",
@@ -418,15 +419,18 @@ class FrameSelectKeyboard(SafeDisposableScrollableFrame):
         self.set_new_keyboard_binding(div)
         self.refresh_scrollbar()
 
-    def slider_drag_callback(self, div_name: str, new_value: str):
+    def update_slider_value_text(self, div):
+        """Show the slider's current value next to the "Gesture size" label
+        """
+        div["tips_label"].configure(
+            text=f"Gesture size: {round(div['slider'].get())}")
+
+    def slider_drag_callback(self, div_name: str, new_value: float):
         """Update value when slider being drag
         """
         self.slider_dragging = True
-        new_value = int(new_value)
         if div_name in self.divs:
-            div = self.divs[div_name]
-            if "entry_var" in div:
-                div["entry_var"].set(new_value)
+            self.update_slider_value_text(self.divs[div_name])
 
     def slider_mouse_down_callback(self, div_name: str, event):
         self.slider_dragging = True
