@@ -75,7 +75,7 @@ python face_control_toggle.py
 
 
 # Desktop start script
-Creates `Start Gameface.bat` on your Desktop. Double-click it to start the application and then the face control toggle.
+Creates `Start Gameface.bat` on your Desktop. Double-click it to start the application and the face control toggle.
 ```
 python create_desktop_script.py
 ```
