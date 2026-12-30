@@ -80,7 +80,8 @@ class FrameSelectGesture(SafeDisposableFrame):
     def set_div_active(self, div, gesture_name, thres):
         div["selected_gesture"] = gesture_name
         div["combobox"].set(gesture_name)
-        div["slider"].set(int(thres * 100))
+        div["slider"].set(round(thres * 100))
+        self.update_slider_value_text(div)
         div["slider"].configure(state="normal")
 
         div["tips_label"].grid()
@@ -146,7 +147,7 @@ class FrameSelectGesture(SafeDisposableFrame):
             tips_label = customtkinter.CTkLabel(master=self,
                                                 image=self.help_icon,
                                                 compound='right',
-                                                text="Gesture size",
+                                                text="Gesture size: 50",
                                                 text_color="#5E5E5E",
                                                 justify='left')
             tips_label.cget("font").configure(size=12)
@@ -175,10 +176,11 @@ class FrameSelectGesture(SafeDisposableFrame):
                                              from_=1,
                                              to=100,
                                              width=250,
-                                             number_of_steps=100,
+                                             number_of_steps=99,
                                              command=partial(
                                                  self.slider_drag_callback,
                                                  action_name))
+            slider.set(50)
             slider.bind("<Button-1>",
                         partial(self.slider_mouse_down_callback, action_name))
             slider.bind("<ButtonRelease-1>",
@@ -217,8 +219,15 @@ class FrameSelectGesture(SafeDisposableFrame):
 
         return out_dict
 
-    def slider_drag_callback(self, caller_name: str, slider_value: str):
+    def update_slider_value_text(self, div):
+        """Show the slider's current value next to the "Gesture size" label
+        """
+        div["tips_label"].configure(
+            text=f"Gesture size: {round(div['slider'].get())}")
+
+    def slider_drag_callback(self, caller_name: str, slider_value: float):
         self.slider_dragging = True
+        self.update_slider_value_text(self.divs[caller_name])
 
     def slider_mouse_down_callback(self, caller_name: str, event):
         self.slider_dragging = True
