@@ -69,13 +69,17 @@ python face_control_toggle.py
 
 
 # Desktop start script
-Creates `Start Gameface.bat` on your Desktop. Double-click it to start the application and the face control toggle.
+Creates a `Start Gameface` shortcut on your Desktop. Double-click it to start the application and the face control toggle.
 ```
 python create_desktop_script.py
 ```
-Run it again if you move the project folder. It replaces any existing `Start Gameface.bat`.
+Windows asks for permission once, to create a scheduled task named `Project Gameface`. The shortcut runs that task, so there is no prompt when you start the application. Run the command again if you move the project folder.
 
-The log window is hidden by default; logs are always written to `log.txt`. To show the window, add `--show-logs` to the command above, or set `SHOW_LOGS` to `1` in `Start Gameface.bat`.
+The task runs the application as administrator. Without that, Windows blocks facial clicks while a window with higher privileges has focus, such as the SofType on-screen keyboard. This also means any program that can change the files in this folder could gain administrator rights.
+
+The log window is hidden by default; logs are always written to `log.txt`. To show the window, add `--show-logs` to the command above, or set `SHOW_LOGS` to `1` in `Start Gameface.bat` in this folder.
+
+To undo the setup, delete the shortcut and run `schtasks /delete /tn "Project Gameface"` as administrator.
 
 
 # Build
