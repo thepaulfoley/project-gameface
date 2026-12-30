@@ -22,12 +22,18 @@ set "APP_DIR={app_dir}"
 set "PYTHON={python}"
 set "PYTHONW={pythonw}"
 set "DELAY_SECONDS={delay}"
+rem Set to 1 to show a window with live logs. Logs always go to log.txt.
+set "SHOW_LOGS={show_logs}"
 
 if not exist "%PYTHON%" goto missing
 if not exist "%APP_DIR%\\run_app.py" goto missing
 
 rem The app loads its files by relative path, so it must start in APP_DIR.
-start "Project Gameface" /D "%APP_DIR%" /MIN "%PYTHON%" run_app.py
+if "%SHOW_LOGS%"=="1" (
+    start "Project Gameface" /D "%APP_DIR%" /MIN "%PYTHON%" run_app.py
+) else (
+    start "" /D "%APP_DIR%" "%PYTHONW%" run_app.py
+)
 
 timeout /t %DELAY_SECONDS% /nobreak >nul
 
@@ -69,7 +75,11 @@ def escape(value) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--delay", type=int, default=5,
-                        help="seconds to wait before starting the button")
+                        help="whole number of seconds to wait before starting the "
+                             "face control ON / OFF toggle (default: %(default)s)")
+    parser.add_argument("--show-logs", action="store_true",
+                        help="also open a window with live logs "
+                             "(flag, takes no value; default: off)")
     args = parser.parse_args()
 
     app_dir = Path(__file__).resolve().parent
@@ -82,7 +92,8 @@ def main():
     content = TEMPLATE.format(app_dir=escape(app_dir),
                               python=escape(python),
                               pythonw=escape(python.with_name("pythonw.exe")),
-                              delay=args.delay)
+                              delay=args.delay,
+                              show_logs=int(args.show_logs))
 
     target = desktop_dir() / SCRIPT_NAME
     target.write_text(content, encoding="utf-8", newline="\r\n")

@@ -75,6 +75,8 @@ python create_desktop_script.py
 ```
 Run it again if you move the project folder. It replaces any existing `Start Gameface.bat`.
 
+The log window is hidden by default; logs are always written to `log.txt`. To show the window, add `--show-logs` to the command above, or set `SHOW_LOGS` to `1` in `Start Gameface.bat`.
+
 
 # Build
 ```

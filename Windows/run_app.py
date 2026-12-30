@@ -24,12 +24,11 @@ from src.remote_toggle import RemoteToggleServer
 from src.task_killer import TaskKiller
 
 FORMAT = "%(asctime)s %(levelname)s %(name)s: %(funcName)s: %(message)s"
-logging.basicConfig(format=FORMAT,
-                    level=logging.INFO,
-                    handlers=[
-                        logging.FileHandler("log.txt", mode='w'),
-                        logging.StreamHandler(sys.stdout)
-                    ])
+log_handlers = [logging.FileHandler("log.txt", mode='w')]
+# There is no stdout when started without a console (pythonw.exe).
+if sys.stdout is not None:
+    log_handlers.append(logging.StreamHandler(sys.stdout))
+logging.basicConfig(format=FORMAT, level=logging.INFO, handlers=log_handlers)
 
 
 class MainApp(gui.MainGui, Pipeline):
