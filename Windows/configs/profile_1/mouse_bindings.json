@@ -1,8 +1,14 @@
 {
+    "Mouth right": [
+        "mouse", 
+        "right", 
+        0.3862, 
+        "single"
+    ], 
     "Open mouth": [
         "mouse", 
         "left", 
-        0.1189, 
+        0.14859999999999998, 
         "single"
     ]
 }
