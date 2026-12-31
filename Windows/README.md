@@ -7,9 +7,26 @@ Project Gameface helps gamers control their mouse cursor using their head moveme
 > Environment
 >- Windows  
 >- Python 3.11
+
+### 1. Install Python 3.11
+Check whether you already have it by running this in Command Prompt:
 ```
+py -3.11 --version
+```
+If that does not print `Python 3.11.x`, install it in one of these ways:
+- Run `winget install -e --id Python.Python.3.11`
+- Download the "Windows installer (64-bit)" from the [Python 3.11.9 release page](https://www.python.org/downloads/release/python-3119/) and run it with the default options. Later 3.11 releases do not include a Windows installer.
+
+Then open a new Command Prompt and run the check again. For more help, see the official guide to [using Python on Windows](https://docs.python.org/3.11/using/windows.html).
+
+### 2. Install the dependencies
+In Command Prompt, from this `Windows` folder, create a virtual environment and install the dependencies into it:
+```
+py -3.11 -m venv .venv
+.venv\Scripts\activate.bat
 pip install -r requirements.txt
 ```
+Run the other commands in this README from this folder too. In each new Command Prompt, run `.venv\Scripts\activate.bat` first.
 
 ## Quick start
 1. Run main application
